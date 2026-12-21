@@ -53,13 +53,17 @@ public class App {
         }
     }
 
+    static int calculateScore(int x) {
+        return 10 * x + 4;
+    }
+
     private static void score(HttpExchange ex) throws IOException {
     try {
         Map<String, String> q = query(ex.getRequestURI().getRawQuery());
 
         int x = Integer.parseInt(q.get("x"));
 
-        int result = 10 * x + 4;
+        int result = calculateScore(x);
 
         send(ex, "/score", 200, result + "\n");
         } catch (RuntimeException e) {
