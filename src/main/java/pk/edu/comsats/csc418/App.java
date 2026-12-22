@@ -54,7 +54,7 @@ public class App {
     }
 
     static int calculateScore(int x) {
-        return 10 * x + 5;
+        return 10 * x + 4;
     }
 
     private static void score(HttpExchange ex) throws IOException {
