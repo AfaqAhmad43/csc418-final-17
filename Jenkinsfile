@@ -65,4 +65,20 @@ pipeline {
                 '''
             }
         }
+            stage('Smoke Test') {
+            steps {
+                echo 'Testing deployed application...'
+                sh '''
+                    for i in $(seq 1 10); do
+                        if curl -fsS http://localhost:8017/score?x=5; then
+                            break
+                        fi
+                        sleep 3
+                    done
+
+                    test "$(curl -fsS 'http://localhost:8017/score?x=5')" = "54"
+                    test "$(curl -fsS 'http://localhost:8017/score?x=10')" = "104"
+                '''
+            }
+        }
 }
