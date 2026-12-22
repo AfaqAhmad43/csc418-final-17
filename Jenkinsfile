@@ -34,4 +34,35 @@ pipeline {
             }
         }
     }
+        stage('Docker Build') {
+            steps {
+                echo 'Building Docker image...'
+                sh 'docker build -t shopcalc-17:${BUILD_NUMBER} .'
+            }
+        }
+
+        stage('Approval') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    input message: 'Deploy this ShopCalc build?',
+                          ok: 'Deploy'
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying ShopCalc...'
+                sh '''
+                    docker stop shopcalc-17 || true
+                    docker rm shopcalc-17 || true
+
+                    docker run -d \
+                        --name shopcalc-17 \
+                        -p 8017:8080 \
+                        -e REG_NO=FA23-BSE-017 \
+                        shopcalc-17:${BUILD_NUMBER}
+                '''
+            }
+        }
 }
