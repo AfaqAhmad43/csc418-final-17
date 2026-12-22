@@ -1,0 +1,10 @@
+prometheus_version: "3.17.0"
+node_exporter_version: "1.13.1"
+
+prometheus_port: 9090
+node_exporter_port: 9100
+
+scrape_interval: "20s"
+
+prometheus_user: prometheus
+node_exporter_user: node_exporter
