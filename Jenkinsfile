@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -33,7 +34,7 @@ pipeline {
                                  fingerprint: true
             }
         }
-    }
+
         stage('Docker Build') {
             steps {
                 echo 'Building Docker image...'
@@ -65,12 +66,13 @@ pipeline {
                 '''
             }
         }
-            stage('Smoke Test') {
+
+        stage('Smoke Test') {
             steps {
                 echo 'Testing deployed application...'
                 sh '''
                     for i in $(seq 1 10); do
-                        if curl -fsS http://localhost:8017/score?x=5; then
+                        if curl -fsS "http://localhost:8017/score?x=5"; then
                             break
                         fi
                         sleep 3
@@ -81,7 +83,9 @@ pipeline {
                 '''
             }
         }
-        post {
+    }
+
+    post {
         success {
             echo 'ShopCalc pipeline completed successfully!'
         }
